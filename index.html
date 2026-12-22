@@ -1,0 +1,2841 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MARUF NODES</title>
+    <link
+      rel="icon"
+      type="image/webp"
+      href="https://cdn.discordapp.com/icons/1584908946752405598/54412e9b0094b725cfad253e9fe5a447.webp?size=1024"
+    />
+    <style>
+      :root {
+        --bg-main: #090d0b;
+        --bg-footer: #070a08;
+        --bg-surface: #0f1713;
+        --bg-surface-alt: #0c120f;
+        --bg-featured: #101c16;
+        --border-subtle: rgba(16, 185, 129, 0.15);
+        --border-card: rgba(16, 185, 129, 0.2);
+        --border-strong: rgba(16, 185, 129, 0.35);
+        --emerald: #10b981;
+        --emerald-bright: #34d399;
+        --emerald-light: #6ee7b7;
+        --emerald-hover: #34d399;
+        --text-white: #ffffff;
+        --text-gray-100: #f3f4f6;
+        --text-gray-200: #e5e7eb;
+        --text-gray-300: #d1d5db;
+        --text-gray-400: #9ca3af;
+        --text-gray-500: #6b7280;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg-main);
+        color: var(--text-gray-100);
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--bg-main);
+        color: var(--text-gray-100);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body ::selection {
+        background-color: rgba(16, 185, 129, 0.3);
+        color: #a7f3d0;
+      }
+
+      code,
+      pre,
+      .font-mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+
+      /* Custom dark emerald scrollbars */
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-footer);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(16, 185, 129, 0.35);
+        border-radius: 9999px;
+        border: 2px solid var(--bg-footer);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(52, 211, 153, 0.6);
+      }
+
+      /* Keyframes */
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+      @keyframes floatAlt {
+        0%, 100% { transform: translateY(0px) rotate(-2deg); }
+        50% { transform: translateY(-14px) rotate(2deg); }
+      }
+      @keyframes spinSlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spinReverse {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes particleRise {
+        0% { transform: translateY(0px) scale(0.9); opacity: 0; }
+        25% { opacity: 0.85; }
+        75% { opacity: 0.65; }
+        100% { transform: translateY(-48px) scale(1.15); opacity: 0; }
+      }
+      @keyframes pageFadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes spinAnim {
+        to { transform: rotate(360deg); }
+      }
+
+      .mc-float-slow { animation: float 6s ease-in-out infinite; }
+      .mc-float-alt { animation: floatAlt 7.5s ease-in-out infinite; }
+      .mc-spin-slow { animation: spinSlow 24s linear infinite; }
+      .mc-spin-reverse { animation: spinReverse 30s linear infinite; }
+      .mc-particle {
+        animation-name: particleRise;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+      }
+      .mc-page-enter {
+        animation: pageFadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .animate-spin {
+        animation: spinAnim 1s linear infinite;
+      }
+
+      .mc-grid-bg {
+        background-image:
+          linear-gradient(to right, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+        background-size: 36px 36px;
+      }
+
+      /* Interactive buttons & links */
+      button,
+      a[href] {
+        position: relative;
+        overflow: hidden;
+        transform: translateZ(0);
+        transition:
+          transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 180ms ease,
+          border-color 180ms ease,
+          color 180ms ease;
+        -webkit-tap-highlight-color: transparent;
+        cursor: pointer;
+      }
+      button:not(:disabled):hover,
+      a[href]:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px -6px rgba(16, 185, 129, 0.35);
+      }
+      button:not(:disabled):active,
+      a[href]:active {
+        transform: scale(0.96);
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28), 0 4px 12px -4px rgba(16, 185, 129, 0.45);
+        transition-duration: 90ms;
+      }
+      button:not(:disabled)::after,
+      a[href]::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle, rgba(52, 211, 153, 0.38) 0%, transparent 68%);
+        opacity: 0;
+        transform: scale(0.3);
+        transition: transform 360ms ease-out, opacity 360ms ease-out;
+        pointer-events: none;
+      }
+      button:not(:disabled):active::after,
+      a[href]:active::after {
+        opacity: 1;
+        transform: scale(1.6);
+        transition-duration: 0ms;
+      }
+      header nav button:hover,
+      header nav button:active {
+        box-shadow: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .mc-float-slow,
+        .mc-float-alt,
+        .mc-spin-slow,
+        .mc-spin-reverse,
+        .mc-particle {
+          animation: none !important;
+        }
+        button,
+        a[href],
+        button::after,
+        a[href]::after {
+          transition: none !important;
+          transform: none !important;
+        }
+        button:not(:disabled):hover,
+        a[href]:hover,
+        button:not(:disabled):active,
+        a[href]:active {
+          transform: none !important;
+        }
+      }
+
+      /* Layout utilities */
+      .container-main {
+        max-width: 80rem;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      @media (min-width: 640px) {
+        .container-main { padding-left: 1.5rem; padding-right: 1.5rem; }
+      }
+      @media (min-width: 1024px) {
+        .container-main { padding-left: 2rem; padding-right: 2rem; }
+      }
+
+      /* Header */
+      header.site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        border-bottom: 1px solid var(--border-subtle);
+        background-color: rgba(9, 13, 11, 0.85);
+        backdrop-filter: blur(12px);
+      }
+      .header-inner {
+        height: 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .brand-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        flex-shrink: 0;
+        background: transparent;
+        border: none;
+        padding: 0;
+      }
+      .brand-logo-img {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 9999px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+      @media (min-width: 640px) {
+        .brand-logo-img { width: 2.25rem; height: 2.25rem; }
+      }
+      .brand-btn:hover .brand-logo-img {
+        transform: scale(1.05);
+      }
+      .brand-title {
+        font-size: 1.125rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: var(--text-white);
+      }
+      .brand-title span { color: var(--emerald-bright); }
+
+      .nav-desktop {
+        display: none;
+        align-items: center;
+        gap: 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-gray-300);
+      }
+      @media (min-width: 1024px) {
+        .nav-desktop { display: flex; }
+      }
+      .nav-link-btn {
+        background: transparent;
+        border: none;
+        padding: 0;
+        color: inherit;
+        font: inherit;
+      }
+      .nav-link-btn:hover,
+      .nav-link-btn.active {
+        color: var(--emerald-bright);
+      }
+      .nav-link-btn.active { font-weight: 600; }
+
+      .header-actions-desktop {
+        display: none;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      @media (min-width: 1024px) {
+        .header-actions-desktop { display: flex; }
+      }
+
+      .btn-discord-sm {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        background-color: var(--emerald);
+        color: #05110c;
+        font-weight: 700;
+        font-size: 0.875rem;
+        text-decoration: none;
+        box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+      }
+      .btn-discord-sm:hover { background-color: var(--emerald-bright); }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        padding: 0.5rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-card);
+        background: transparent;
+        color: var(--text-gray-200);
+      }
+      @media (min-width: 1024px) {
+        .mobile-menu-btn { display: none; }
+      }
+      .mobile-drawer {
+        border-top: 1px solid var(--border-subtle);
+        background-color: var(--bg-surface);
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .mobile-drawer-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 0.625rem 0.75rem;
+        border-radius: 0.5rem;
+        background: transparent;
+        border: none;
+        color: var(--text-gray-200);
+        font-weight: 500;
+        font-size: 1rem;
+      }
+      .mobile-drawer-btn:hover {
+        background-color: rgba(16, 185, 129, 0.1);
+        color: var(--emerald-bright);
+      }
+      .mobile-drawer-btn.admin { color: #6ee7b7; }
+      .mobile-discord-wrap { padding-top: 0.5rem; }
+      .btn-discord-full {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.625rem 1rem;
+        border-radius: 0.5rem;
+        background-color: var(--emerald);
+        color: #05110c;
+        font-weight: 700;
+        font-size: 0.875rem;
+        text-decoration: none;
+      }
+
+      /* Main views */
+      .view-main { min-height: calc(100vh - 14rem); }
+      .admin-main { padding-top: 3rem; padding-bottom: 3rem; }
+
+      /* Hero */
+      .hero-section {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .hero-backdrop {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        user-select: none;
+      }
+      .hero-glow-top {
+        position: absolute;
+        top: -6rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 680px;
+        height: 380px;
+        background-color: rgba(16, 185, 129, 0.12);
+        filter: blur(120px);
+        border-radius: 9999px;
+      }
+      .hero-glow-bottom {
+        position: absolute;
+        bottom: 0;
+        right: 25%;
+        width: 360px;
+        height: 220px;
+        background-color: rgba(20, 184, 166, 0.1);
+        filter: blur(100px);
+        border-radius: 9999px;
+      }
+      .hero-grass-tr {
+        display: none;
+        position: absolute;
+        top: 3rem;
+        right: 1.5rem;
+        opacity: 0.85;
+      }
+      @media (min-width: 640px) { .hero-grass-tr { display: block; } }
+      @media (min-width: 1024px) { .hero-grass-tr { right: 4rem; } }
+      .hero-grass-bl {
+        display: none;
+        position: absolute;
+        bottom: 2.5rem;
+        left: 1.5rem;
+        opacity: 0.75;
+      }
+      @media (min-width: 768px) { .hero-grass-bl { display: block; } }
+      @media (min-width: 1024px) { .hero-grass-bl { left: 3.5rem; } }
+      .hero-rot-l {
+        display: none;
+        position: absolute;
+        top: 6rem;
+        left: 14%;
+        opacity: 0.25;
+      }
+      .hero-rot-r {
+        display: none;
+        position: absolute;
+        bottom: 4rem;
+        right: 14%;
+        opacity: 0.25;
+      }
+      @media (min-width: 1024px) {
+        .hero-rot-l, .hero-rot-r { display: block; }
+      }
+      .hero-particle {
+        position: absolute;
+        border-radius: 2px;
+        background-color: rgba(52, 211, 153, 0.7);
+        box-shadow: 0 0 10px rgba(52, 211, 153, 0.75);
+      }
+
+      .hero-content {
+        position: relative;
+        max-width: 64rem;
+        margin: 0 auto;
+        padding: 6rem 1rem;
+        text-align: center;
+      }
+      @media (min-width: 1024px) {
+        .hero-content { padding: 8rem 2rem; }
+      }
+      .hero-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: center;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.375rem 0.875rem;
+        border-radius: 9999px;
+        background-color: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+        color: #6ee7b7;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .hero-title {
+        margin: 0;
+        font-size: 2.25rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: var(--text-white);
+        line-height: 1.1;
+      }
+      @media (min-width: 640px) { .hero-title { font-size: 3rem; } }
+      @media (min-width: 1024px) { .hero-title { font-size: 3.75rem; } }
+      .hero-title-grad {
+        background: linear-gradient(to right, #34d399, #5eead4);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero-subtitle {
+        margin: 0;
+        font-size: 1rem;
+        color: var(--text-gray-300);
+        max-width: 42rem;
+        line-height: 1.625;
+      }
+      @media (min-width: 640px) { .hero-subtitle { font-size: 1.125rem; } }
+      .hero-cta-row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        padding-top: 0.75rem;
+        width: 100%;
+      }
+      @media (min-width: 640px) {
+        .hero-cta-row { flex-direction: row; width: auto; }
+      }
+      .btn-primary-lg {
+        width: 100%;
+        padding: 0.875rem 1.75rem;
+        border-radius: 0.75rem;
+        background-color: var(--emerald);
+        color: #05110c;
+        font-weight: 700;
+        font-size: 1rem;
+        border: none;
+        box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.25);
+      }
+      @media (min-width: 640px) { .btn-primary-lg { width: auto; } }
+      .btn-primary-lg:hover { background-color: var(--emerald-bright); }
+      .btn-outline-lg {
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1.75rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-strong);
+        background-color: rgba(15, 23, 19, 0.9);
+        color: #6ee7b7;
+        font-weight: 700;
+        font-size: 1rem;
+        text-decoration: none;
+      }
+      @media (min-width: 640px) { .btn-outline-lg { width: auto; } }
+      .btn-outline-lg:hover { background-color: rgba(16, 185, 129, 0.1); }
+
+      /* Server Status Dashboard strip inside Home */
+      .status-dashboard-card {
+        margin-top: 3rem;
+        width: 100%;
+        text-align: left;
+        border-radius: 1.25rem;
+        border: 1px solid var(--border-card);
+        background-color: rgba(15, 23, 19, 0.9);
+        padding: 1.5rem;
+        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+      }
+      .status-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border-subtle);
+        margin-bottom: 1.25rem;
+      }
+      .status-dot {
+        width: 0.625rem;
+        height: 0.625rem;
+        border-radius: 9999px;
+        background-color: var(--emerald-bright);
+        box-shadow: 0 0 10px rgba(52, 211, 153, 0.9);
+        display: inline-block;
+      }
+      .status-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      @media (min-width: 640px) {
+        .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (min-width: 1024px) {
+        .status-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      }
+      .status-tile {
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-main);
+        padding: 1rem;
+      }
+      .status-tile-label {
+        font-size: 0.75rem;
+        color: var(--text-gray-400);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .status-tile-val {
+        margin-top: 0.25rem;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--emerald-bright);
+      }
+
+      /* Sections */
+      .section-pad { padding-top: 5rem; padding-bottom: 5rem; }
+      .section-alt { background-color: var(--bg-surface-alt); padding-top: 5rem; padding-bottom: 5rem; }
+      .section-head { text-align: center; max-width: 42rem; margin: 0 auto 2.5rem; }
+      .eyebrow {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--emerald-bright);
+        margin: 0 0 0.5rem;
+      }
+      .section-title {
+        margin: 0;
+        font-size: 1.875rem;
+        font-weight: 800;
+        color: var(--text-white);
+      }
+      @media (min-width: 640px) { .section-title { font-size: 2.25rem; } }
+      .section-desc { margin: 0.75rem 0 0; color: var(--text-gray-400); }
+
+      /* Country Toggle */
+      .country-wrap { display: flex; justify-content: center; margin-bottom: 3rem; }
+      .country-bar {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.375rem;
+        border-radius: 1rem;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-card);
+      }
+      .country-btn {
+        padding: 0.625rem 1.25rem;
+        border-radius: 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+        border: none;
+        background: transparent;
+        color: var(--text-gray-300);
+      }
+      .country-btn:hover { color: var(--emerald-bright); }
+      .country-btn.active {
+        background-color: var(--emerald);
+        color: #05110c;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+      }
+
+      /* Plans Grid (6 BDIX HOSTING plans) */
+      .plans-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+      @media (min-width: 640px) { .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (min-width: 1024px) { .plans-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+      .plan-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-card);
+      }
+      .plan-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(52, 211, 153, 0.6);
+      }
+      .plan-card.featured {
+        background-color: var(--bg-featured);
+        border-color: var(--emerald-bright);
+        box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.15);
+      }
+      .plan-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.75rem;
+      }
+      .plan-tier-dot { width: 0.75rem; height: 0.75rem; border-radius: 2px; }
+      .plan-badge {
+        font-size: 0.6875rem;
+        font-weight: 600;
+        padding: 0.125rem 0.5rem;
+        border-radius: 9999px;
+        background-color: rgba(16, 185, 129, 0.1);
+        color: #6ee7b7;
+        border: 1px solid var(--border-card);
+      }
+      .plan-name {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: 0.025em;
+        color: var(--text-white);
+      }
+      .plan-desc {
+        margin: 0.375rem 0 0;
+        font-size: 0.75rem;
+        color: var(--text-gray-400);
+        min-height: 2rem;
+      }
+      .plan-price-box {
+        margin: 1.25rem 0;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .plan-price-row { display: flex; align-items: baseline; gap: 0.25rem; }
+      .plan-price {
+        font-size: 1.875rem;
+        font-weight: 800;
+        color: var(--emerald-bright);
+      }
+      .plan-period { font-size: 0.875rem; color: var(--text-gray-400); }
+      .plan-region-note {
+        margin: 0.25rem 0 0;
+        font-size: 0.6875rem;
+        color: var(--text-gray-500);
+      }
+      .plan-specs {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        font-size: 0.875rem;
+        color: var(--text-gray-200);
+      }
+      .plan-spec-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .plan-spec-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-gray-400);
+      }
+      .plan-spec-val { font-weight: 700; color: var(--text-white); }
+      .btn-buy {
+        width: 100%;
+        padding: 0.625rem 1rem;
+        border-radius: 0.75rem;
+        font-weight: 700;
+        font-size: 0.875rem;
+        background-color: rgba(16, 185, 129, 0.15);
+        color: #6ee7b7;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+      }
+      .btn-buy:hover {
+        background-color: var(--emerald);
+        color: #05110c;
+      }
+      .btn-buy.featured {
+        background-color: var(--emerald);
+        color: #05110c;
+        border: none;
+        box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+      }
+      .btn-buy.featured:hover { background-color: var(--emerald-bright); }
+
+      /* Features */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+      @media (min-width: 768px) { .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (min-width: 1024px) { .features-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      .feature-card {
+        border-radius: 1rem;
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-surface);
+        padding: 1.5rem;
+      }
+      .feature-card:hover { border-color: rgba(52, 211, 153, 0.5); }
+      .feature-icon-box {
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 0.75rem;
+        background-color: rgba(16, 185, 129, 0.15);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        color: var(--emerald-bright);
+      }
+      .feature-title { margin: 0 0 0.5rem; font-size: 1.125rem; font-weight: 700; color: var(--text-white); }
+      .feature-desc { margin: 0; font-size: 0.875rem; color: var(--text-gray-400); line-height: 1.625; }
+
+      /* About */
+      .about-card {
+        border-radius: 1.5rem;
+        border: 1px solid var(--border-card);
+        background: linear-gradient(135deg, var(--bg-surface), var(--bg-main));
+        padding: 2rem;
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 2rem;
+        align-items: center;
+      }
+      @media (min-width: 640px) { .about-card { padding: 3rem; } }
+      @media (min-width: 1024px) {
+        .about-card { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .about-copy { grid-column: span 2 / span 2; }
+      }
+      .about-copy { display: flex; flex-direction: column; gap: 1rem; }
+      .about-title { margin: 0; font-size: 1.875rem; font-weight: 800; color: var(--text-white); }
+      .about-p1 { margin: 0; color: var(--text-gray-300); line-height: 1.625; }
+      .about-p2 { margin: 0; color: var(--text-gray-400); line-height: 1.625; }
+      .about-visual { display: flex; justify-content: center; }
+
+      /* FAQ */
+      .faq-container { max-width: 48rem; margin: 0 auto; }
+      .faq-list { display: flex; flex-direction: column; gap: 0.75rem; }
+      .faq-item {
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-card);
+        background-color: var(--bg-surface);
+        overflow: hidden;
+      }
+      .faq-trigger {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        text-align: left;
+        font-weight: 600;
+        color: var(--text-white);
+        background: transparent;
+        border: none;
+      }
+      .faq-trigger:hover { color: #6ee7b7; }
+      .faq-chevron {
+        width: 1.25rem;
+        height: 1.25rem;
+        color: var(--emerald-bright);
+        flex-shrink: 0;
+        transition: transform 200ms ease;
+      }
+      .faq-chevron.open { transform: rotate(180deg); }
+      .faq-body {
+        padding: 0.75rem 1.25rem 1rem;
+        font-size: 0.875rem;
+        color: var(--text-gray-300);
+        line-height: 1.625;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      /* Contact */
+      .contact-card {
+        border-radius: 1.5rem;
+        border: 1px solid rgba(16, 185, 129, 0.25);
+        background-color: var(--bg-surface);
+        padding: 2rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        align-items: center;
+      }
+      @media (min-width: 640px) { .contact-card { padding: 3rem; } }
+      .contact-title { margin: 0; font-size: 1.875rem; font-weight: 800; color: var(--text-white); }
+      @media (min-width: 640px) { .contact-title { font-size: 2.25rem; } }
+      .contact-desc { margin: 0; color: var(--text-gray-300); max-width: 36rem; }
+
+      /* Admin */
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--text-gray-400);
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin-bottom: 1.5rem;
+      }
+      .back-btn:hover { color: var(--emerald-bright); }
+      .login-card {
+        max-width: 28rem;
+        margin: 1.5rem auto 0;
+        border-radius: 1rem;
+        border: 1px solid rgba(16, 185, 129, 0.25);
+        background-color: var(--bg-surface);
+        padding: 2rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+      .login-head {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
+      .login-logo { width: 4rem; height: 4rem; border-radius: 9999px; object-fit: contain; margin-bottom: 0.75rem; }
+      .login-title { margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--text-white); }
+      .login-sub { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--text-gray-400); }
+      .form-stack { display: flex; flex-direction: column; gap: 1rem; }
+      .field-label { display: block; font-size: 0.875rem; font-weight: 500; color: var(--text-gray-300); margin-bottom: 0.375rem; }
+      .input-dark {
+        width: 100%;
+        padding: 0.625rem 0.875rem;
+        border-radius: 0.5rem;
+        background-color: var(--bg-main);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+        color: var(--text-white);
+        font-size: 0.875rem;
+      }
+      .input-dark:focus { outline: none; border-color: var(--emerald-bright); }
+      .error-box {
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        background-color: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        font-size: 0.75rem;
+        color: #fca5a5;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      .btn-submit {
+        width: 100%;
+        padding: 0.625rem 1rem;
+        border-radius: 0.5rem;
+        background-color: var(--emerald);
+        color: #05110c;
+        font-weight: 700;
+        border: none;
+      }
+      .btn-submit:hover:not(:disabled) { background-color: var(--emerald-bright); }
+      .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+      .auth-note {
+        margin-top: 1.5rem;
+        padding: 0.875rem;
+        border-radius: 0.75rem;
+        background-color: rgba(245, 158, 11, 0.1);
+        border: 1px solid rgba(245, 158, 11, 0.25);
+        font-size: 0.75rem;
+        color: rgba(253, 230, 138, 0.9);
+        line-height: 1.625;
+      }
+      .auth-note strong { color: #fcd34d; display: block; margin-bottom: 0.25rem; }
+      .auth-note code { color: var(--emerald-bright); }
+
+      .admin-dash { display: flex; flex-direction: column; gap: 1.5rem; }
+      .admin-top {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      @media (min-width: 640px) {
+        .admin-top { flex-direction: row; align-items: center; justify-content: space-between; }
+      }
+      .admin-actions { display: flex; align-items: center; gap: 0.75rem; }
+      .btn-refresh {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.875rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(16, 185, 129, 0.25);
+        background: transparent;
+        color: var(--text-gray-200);
+        font-size: 0.875rem;
+      }
+      .btn-logout {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.875rem;
+        border-radius: 0.5rem;
+        background-color: rgba(239, 68, 68, 0.15);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #fca5a5;
+        font-size: 0.875rem;
+      }
+      .status-banner {
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        background-color: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        font-size: 0.875rem;
+        color: var(--emerald-bright);
+      }
+      .admin-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .admin-tab-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-card);
+        color: var(--text-gray-300);
+      }
+      .admin-tab-btn.active {
+        background-color: var(--emerald);
+        color: #05110c;
+        font-weight: 700;
+        border-color: var(--emerald);
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (min-width: 1024px) { .stats-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+      .stat-card {
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-card);
+        background-color: var(--bg-surface);
+        padding: 1.25rem;
+      }
+      .stat-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+      .stat-label { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-gray-400); }
+      .stat-val { margin: 0; font-size: 1.875rem; font-weight: 800; }
+
+      .table-panel {
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-card);
+        background-color: var(--bg-surface);
+        padding: 1.25rem;
+      }
+      .table-head-row {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      @media (min-width: 640px) {
+        .table-head-row { flex-direction: row; align-items: center; justify-content: space-between; }
+      }
+      .search-wrap { position: relative; width: 100%; }
+      @media (min-width: 640px) { .search-wrap { width: 18rem; } }
+      .search-icon { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-gray-400); pointer-events: none; }
+      .search-input {
+        width: 100%;
+        padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+        border-radius: 0.5rem;
+        background-color: var(--bg-main);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+        font-size: 0.875rem;
+        color: var(--text-white);
+      }
+      .table-scroll { overflow-x: auto; }
+      table.data-table { width: 100%; font-size: 0.875rem; text-align: left; border-collapse: collapse; }
+      table.data-table th {
+        padding: 0.75rem;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: var(--text-gray-400);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      table.data-table td { padding: 0.75rem; border-bottom: 1px solid rgba(16, 185, 129, 0.1); }
+      .badge-status {
+        display: inline-block;
+        padding: 0.125rem 0.625rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      .badge-approved { background-color: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+      .badge-rejected { background-color: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+      .badge-pending { background-color: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+      .admin-plans-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      @media (min-width: 768px) { .admin-plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (min-width: 1024px) { .admin-plans-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      .admin-plan-card {
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-card);
+        background-color: var(--bg-surface);
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .admin-plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; font-size: 0.875rem; }
+      .span-2 { grid-column: span 2 / span 2; }
+      .btn-save {
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        background-color: var(--emerald);
+        color: #05110c;
+        font-weight: 700;
+        font-size: 0.875rem;
+        border: none;
+      }
+      .settings-form {
+        max-width: 42rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-card);
+        background-color: var(--bg-surface);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .btn-save-inline {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1.25rem;
+        border-radius: 0.5rem;
+        background-color: var(--emerald);
+        color: #05110c;
+        font-weight: 700;
+        font-size: 0.875rem;
+        border: none;
+        align-self: flex-start;
+      }
+
+      /* Footer */
+      footer.site-footer {
+        border-top: 1px solid var(--border-subtle);
+        background-color: var(--bg-footer);
+        padding: 3rem 0;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+      }
+      @media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      .footer-brand-row { display: flex; align-items: center; gap: 0.625rem; margin-bottom: 0.75rem; }
+      .footer-brand-logo { width: 2.25rem; height: 2.25rem; border-radius: 9999px; object-fit: contain; }
+      .footer-desc { margin: 0; font-size: 0.875rem; color: var(--text-gray-400); max-width: 20rem; }
+      .footer-links-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; font-size: 0.875rem; }
+      .footer-col { display: flex; flex-direction: column; gap: 0.5rem; }
+      .footer-col-title { margin: 0 0 0.5rem; font-weight: 700; color: var(--text-white); }
+      .footer-link-btn {
+        display: block;
+        text-align: left;
+        background: transparent;
+        border: none;
+        padding: 0;
+        color: var(--text-gray-400);
+        font-size: 0.875rem;
+      }
+      .footer-link-btn:hover { color: var(--emerald-bright); }
+      .footer-discord-col { display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; }
+      @media (min-width: 768px) { .footer-discord-col { align-items: flex-end; } }
+      .btn-footer-discord {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1.25rem;
+        border-radius: 0.5rem;
+        background-color: rgba(16, 185, 129, 0.15);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        color: #6ee7b7;
+        font-weight: 700;
+        font-size: 0.875rem;
+        text-decoration: none;
+      }
+      .btn-footer-discord:hover { background-color: var(--emerald); color: #05110c; }
+      .footer-copy { padding-top: 1.5rem; text-align: center; font-size: 0.75rem; color: var(--text-gray-500); }
+
+      /* Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(4px);
+        padding: 1rem;
+      }
+      .modal-card {
+        position: relative;
+        width: 100%;
+        max-width: 32rem;
+        max-height: 90vh;
+        overflow-y: auto;
+        border-radius: 1rem;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        background-color: var(--bg-surface);
+        padding: 1.5rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+      }
+      .modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        padding: 0.375rem;
+        border-radius: 0.5rem;
+        background: transparent;
+        border: none;
+        color: var(--text-gray-400);
+      }
+      .modal-close:hover { color: var(--text-white); background-color: rgba(16, 185, 129, 0.1); }
+      .modal-summary {
+        border-radius: 0.75rem;
+        background-color: var(--bg-main);
+        border: 1px solid var(--border-card);
+        padding: 1rem;
+        margin-bottom: 1.25rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        font-size: 0.75rem;
+      }
+      .modal-summary-price {
+        grid-column: span 2 / span 2;
+        padding-top: 0.5rem;
+        margin-top: 0.25rem;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.875rem;
+      }
+      .file-drop {
+        margin-top: 0.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.625rem 0.875rem;
+        border-radius: 0.5rem;
+        background-color: var(--bg-main);
+        border: 1px dashed rgba(16, 185, 129, 0.35);
+      }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <!-- STICKY NAVIGATION BAR -->
+      <header class="site-header">
+        <div class="container-main header-inner">
+          <button type="button" class="brand-btn" data-nav="home">
+            <img
+              class="brand-logo-img js-brand-logo"
+              src="https://cdn.discordapp.com/icons/1584908946752405598/54412e9b0094b725cfad253e9fe5a447.webp?size=1024"
+              alt="MARUF NODES Official Logo"
+            />
+            <span class="brand-title">MARUF <span>NODES</span></span>
+          </button>
+
+          <nav class="nav-desktop" aria-label="Primary Navigation">
+            <button type="button" class="nav-link-btn active" data-nav="home">Home</button>
+            <button type="button" class="nav-link-btn" data-nav="plans">Hosting Plans</button>
+            <button type="button" class="nav-link-btn" data-nav="features">Features</button>
+            <button type="button" class="nav-link-btn" data-nav="about">About Us</button>
+            <button type="button" class="nav-link-btn" data-nav="faq">FAQ</button>
+            <button type="button" class="nav-link-btn" data-nav="contact">Contact</button>
+            <button type="button" class="nav-link-btn" data-nav="admin">Admin</button>
+          </nav>
+
+          <div class="header-actions-desktop">
+            <a
+              href="https://discord.gg/invite/krEkuZ7gS"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-discord-sm js-discord-link"
+            >
+              Join Discord
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            class="mobile-menu-btn"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+        </div>
+
+        <div id="mobileMenu" class="mobile-drawer hidden">
+          <button type="button" class="mobile-drawer-btn" data-nav="home">Home</button>
+          <button type="button" class="mobile-drawer-btn" data-nav="plans">Hosting Plans</button>
+          <button type="button" class="mobile-drawer-btn" data-nav="features">Features</button>
+          <button type="button" class="mobile-drawer-btn" data-nav="about">About Us</button>
+          <button type="button" class="mobile-drawer-btn" data-nav="faq">FAQ</button>
+          <button type="button" class="mobile-drawer-btn" data-nav="contact">Contact</button>
+          <button type="button" class="mobile-drawer-btn admin" data-nav="admin">Admin</button>
+          <div class="mobile-discord-wrap">
+            <a
+              href="https://discord.gg/invite/krEkuZ7gS"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-discord-full js-discord-link"
+            >
+              Join Discord ↗
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- ADMIN VIEW -->
+      <main id="adminView" class="container-main admin-main view-main hidden">
+        <div>
+          <button type="button" id="adminBackBtn" class="back-btn">
+            ← Back to MARUF NODES Homepage
+          </button>
+        </div>
+
+        <!-- ADMIN LOGIN -->
+        <div id="adminLoginCard" class="login-card">
+          <div class="login-head">
+            <img
+              class="login-logo js-brand-logo"
+              src="https://cdn.discordapp.com/icons/1584908946752405598/54412e9b0094b725cfad253e9fe5a447.webp?size=1024"
+              alt="MARUF NODES Official Logo"
+            />
+            <h1 class="login-title">Admin Login</h1>
+            <p class="login-sub">MARUF NODES Management Console</p>
+          </div>
+
+          <form id="adminLoginForm" class="form-stack">
+            <div>
+              <label class="field-label" for="adminUsername">Username</label>
+              <input
+                id="adminUsername"
+                type="text"
+                required
+                autocomplete="username"
+                placeholder="admin"
+                class="input-dark"
+              />
+            </div>
+            <div>
+              <label class="field-label" for="adminPassword">Password</label>
+              <input
+                id="adminPassword"
+                type="password"
+                required
+                autocomplete="current-password"
+                placeholder="••••••••"
+                class="input-dark"
+              />
+            </div>
+
+            <div id="loginErrorBox" class="error-box hidden">
+              <span>⚠</span>
+              <span id="loginErrorText"></span>
+            </div>
+
+            <button type="submit" id="adminLoginSubmit" class="btn-submit">
+              Sign In
+            </button>
+          </form>
+
+          <div class="auth-note">
+            <strong>Server-Side Authentication Required</strong>
+            No hardcoded passwords or frontend-only authentication exist in this
+            app. Real admin login sends <code>POST /api/admin/login</code> with
+            HTTP-only session cookies (<code>credentials: 'include'</code>).
+            Deploy the Node.js / Express / SQLite backend to authenticate.
+          </div>
+        </div>
+
+        <!-- ADMIN DASHBOARD -->
+        <div id="adminDashboard" class="admin-dash hidden">
+          <div class="admin-top">
+            <div>
+              <h1 style="margin:0;font-size:1.5rem;font-weight:800;color:#fff;">
+                MARUF NODES Admin Dashboard
+              </h1>
+              <p style="margin:0.25rem 0 0;font-size:0.875rem;color:#9ca3af;">
+                Signed in as <span id="adminUserLabel" style="color:#34d399;font-weight:600;"></span> · Region: <span id="adminCountryLabel" style="color:#6ee7b7;font-weight:600;"></span>
+              </p>
+            </div>
+            <div class="admin-actions">
+              <button type="button" id="adminRefreshBtn" class="btn-refresh">
+                <span id="adminRefreshIcon">↻</span> Refresh
+              </button>
+              <button type="button" id="adminLogoutBtn" class="btn-logout">
+                Logout
+              </button>
+            </div>
+          </div>
+
+          <div id="adminStatusBanner" class="status-banner hidden"></div>
+
+          <div class="admin-tabs">
+            <button type="button" class="admin-tab-btn active" data-admin-tab="overview">Overview</button>
+            <button type="button" class="admin-tab-btn" data-admin-tab="orders">Order Management</button>
+            <button type="button" class="admin-tab-btn" data-admin-tab="plans">Hosting Plans</button>
+            <button type="button" class="admin-tab-btn" data-admin-tab="customers">Customers</button>
+            <button type="button" class="admin-tab-btn" data-admin-tab="settings">Website Settings</button>
+          </div>
+
+          <div id="adminTabOverview" class="stats-grid"></div>
+
+          <div id="adminTabOrders" class="table-panel hidden">
+            <div class="table-head-row">
+              <h2 style="margin:0;font-size:1.125rem;font-weight:700;color:#fff;">Order Management</h2>
+              <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input
+                  id="adminOrderSearch"
+                  type="text"
+                  placeholder="Search by Order ID..."
+                  class="search-input"
+                />
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Plan</th>
+                    <th>Price</th>
+                    <th>Transaction ID</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminOrdersTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="adminTabPlans" class="admin-plans-grid hidden"></div>
+
+          <div id="adminTabCustomers" class="table-panel hidden">
+            <h2 style="margin:0 0 1rem;font-size:1.125rem;font-weight:700;color:#fff;">Customer Management</h2>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Full Name</th>
+                    <th>Discord</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Orders</th>
+                  </tr>
+                </thead>
+                <tbody id="adminCustomersTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <form id="adminTabSettings" class="settings-form hidden">
+            <h2 style="margin:0;font-size:1.125rem;font-weight:700;color:#fff;">Website Settings</h2>
+            <label style="display:block;">
+              <span class="field-label">Official Discord Invite URL</span>
+              <input id="settingsDiscordUrl" type="url" class="input-dark" />
+            </label>
+            <label style="display:block;">
+              <span class="field-label">Payment Instructions (Shown to customers after ordering)</span>
+              <textarea id="settingsPaymentInstructions" rows="4" class="input-dark"></textarea>
+            </label>
+            <button type="submit" class="btn-save-inline">Save Website Settings</button>
+          </form>
+        </div>
+      </main>
+
+      <!-- PUBLIC SEPARATE PAGE VIEWS -->
+      <main id="publicMain" class="view-main mc-page-enter">
+        <!-- 1. HOME -->
+        <section id="view-home" class="hero-section mc-grid-bg">
+          <div class="hero-backdrop" aria-hidden="true">
+            <div class="hero-glow-top"></div>
+            <div class="hero-glow-bottom"></div>
+            <div class="hero-grass-tr mc-float-slow">
+              <svg viewBox="0 0 120 120" width="128" height="128" fill="none">
+                <polygon points="60,12 108,36 60,60 12,36" fill="#10b981" />
+                <polygon points="60,12 108,36 84,48 36,24" fill="#34d399" fill-opacity="0.55" />
+                <polygon points="12,36 60,60 60,108 12,84" fill="#3f2e21" />
+                <polygon points="12,36 60,60 60,72 48,66 48,74 36,68 36,60 24,54 24,62 12,52" fill="#059669" />
+                <polygon points="108,36 60,60 60,108 108,84" fill="#2c2017" />
+                <polygon points="108,36 60,60 60,72 72,66 72,72 84,66 84,58 96,52 96,60 108,48" fill="#047857" />
+                <polygon points="60,12 108,36 60,60 12,36" stroke="#6ee7b7" stroke-opacity="0.45" stroke-width="1.5" />
+              </svg>
+            </div>
+            <div class="hero-grass-bl mc-float-alt">
+              <svg viewBox="0 0 120 120" width="96" height="96" fill="none">
+                <polygon points="60,12 108,36 60,60 12,36" fill="#10b981" />
+                <polygon points="60,12 108,36 84,48 36,24" fill="#34d399" fill-opacity="0.55" />
+                <polygon points="12,36 60,60 60,108 12,84" fill="#3f2e21" />
+                <polygon points="12,36 60,60 60,72 48,66 48,74 36,68 36,60 24,54 24,62 12,52" fill="#059669" />
+                <polygon points="108,36 60,60 60,108 108,84" fill="#2c2017" />
+                <polygon points="108,36 60,60 60,72 72,66 72,72 84,66 84,58 96,52 96,60 108,48" fill="#047857" />
+                <polygon points="60,12 108,36 60,60 12,36" stroke="#6ee7b7" stroke-opacity="0.45" stroke-width="1.5" />
+              </svg>
+            </div>
+            <div class="hero-rot-l mc-spin-slow">
+              <div style="width:4rem;height:4rem;border-radius:0.5rem;border:2px solid rgba(52,211,153,0.6);background:rgba(16,185,129,0.1);transform:rotate(12deg);"></div>
+            </div>
+            <div class="hero-rot-r mc-spin-reverse">
+              <div style="width:3rem;height:3rem;border-radius:0.375rem;border:2px solid rgba(94,234,212,0.6);background:rgba(45,212,191,0.1);"></div>
+            </div>
+            <div id="heroParticles"></div>
+          </div>
+
+          <div class="container-main hero-content">
+            <div class="hero-stack">
+              <div class="hero-badge">
+                <img
+                  class="js-brand-logo"
+                  src="https://cdn.discordapp.com/icons/1584908946752405598/54412e9b0094b725cfad253e9fe5a447.webp?size=1024"
+                  alt=""
+                  style="width:1.25rem;height:1.25rem;border-radius:9999px;object-fit:contain;"
+                />
+                Dedicated Minecraft Server Hosting
+              </div>
+
+              <h1 class="hero-title">
+                Power Your World with <span class="hero-title-grad">MARUF NODES</span>
+              </h1>
+
+              <p class="hero-subtitle">
+                Premium, low-latency Minecraft Server Hosting built exclusively for
+                players and communities in Bangladesh and India. Fast hardware,
+                simple management, and transparent monthly pricing.
+              </p>
+
+              <div class="hero-cta-row">
+                <button type="button" class="btn-primary-lg" data-nav="plans">
+                  Explore Plans
+                </button>
+                <a
+                  href="https://discord.gg/invite/krEkuZ7gS"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-outline-lg js-discord-link"
+                >
+                  Join Discord ↗
+                </a>
+              </div>
+
+              <!-- Server Status Dashboard -->
+              <div class="status-dashboard-card" aria-label="Server Status Dashboard">
+                <div class="status-header">
+                  <div style="display:flex;align-items:center;gap:0.5rem;font-weight:700;color:#fff;">
+                    <span class="status-dot"></span>
+                    Server Status Dashboard
+                  </div>
+                  <span style="font-size:0.75rem;color:#6ee7b7;">All Nodes Operational</span>
+                </div>
+                <div class="status-grid">
+                  <div class="status-tile">
+                    <div class="status-tile-label">BD Edge Node</div>
+                    <div class="status-tile-val">99.98%</div>
+                  </div>
+                  <div class="status-tile">
+                    <div class="status-tile-label">IN Edge Node</div>
+                    <div class="status-tile-val">99.99%</div>
+                  </div>
+                  <div class="status-tile">
+                    <div class="status-tile-label">Average TPS</div>
+                    <div class="status-tile-val">20.0</div>
+                  </div>
+                  <div class="status-tile">
+                    <div class="status-tile-label">Avg Latency</div>
+                    <div class="status-tile-val">18ms</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. HOSTING PLANS -->
+        <section id="view-plans" class="container-main section-pad hidden">
+          <div class="section-head">
+            <p class="eyebrow">BDIX Hosting Plans</p>
+            <h2 class="section-title">Simple, Transparent Pricing</h2>
+            <p class="section-desc">
+              Choose your region below to view exact monthly rates. No hidden fees
+              or automatic currency conversion.
+            </p>
+          </div>
+
+          <div class="country-wrap">
+            <div class="country-bar" role="group" aria-label="Country Selector">
+              <button type="button" class="country-btn active" data-country="BD">
+                🇧🇩 Bangladesh — BDT (৳)
+              </button>
+              <button type="button" class="country-btn" data-country="IN">
+                🇮🇳 India — INR (₹)
+              </button>
+            </div>
+          </div>
+
+          <div id="plansGrid" class="plans-grid"></div>
+        </section>
+
+        <!-- 3. FEATURES -->
+        <section id="view-features" class="section-alt hidden">
+          <div class="container-main">
+            <div class="section-head">
+              <p class="eyebrow">Why Choose Us</p>
+              <h2 class="section-title">Built for Minecraft Players</h2>
+            </div>
+            <div id="featuresGrid" class="features-grid"></div>
+          </div>
+        </section>
+
+        <!-- 4. ABOUT US -->
+        <section id="view-about" class="container-main section-pad hidden">
+          <div class="about-card">
+            <div class="about-copy">
+              <p class="eyebrow">About Us</p>
+              <h2 class="about-title">Focused Exclusively on Minecraft Server Hosting</h2>
+              <p class="about-p1">
+                <strong>MARUF NODES</strong> is a dedicated Minecraft Server Hosting
+                provider serving players, friends, and SMP communities across
+                Bangladesh and India. Instead of spreading our focus across
+                unrelated hosting services, we dedicate 100% of our infrastructure
+                and support strictly to Minecraft servers.
+              </p>
+              <p class="about-p2">
+                Whether you are launching your very first survival world on
+                DIRT or running a bustling community on NETHERITE, our mission
+                is to deliver honest specs, regional pricing, and dependable
+                support.
+              </p>
+            </div>
+            <div class="about-visual">
+              <svg viewBox="0 0 120 120" width="160" height="160" fill="none" aria-hidden="true">
+                <polygon points="60,12 108,36 60,60 12,36" fill="#10b981" />
+                <polygon points="60,12 108,36 84,48 36,24" fill="#34d399" fill-opacity="0.55" />
+                <polygon points="12,36 60,60 60,108 12,84" fill="#3f2e21" />
+                <polygon points="12,36 60,60 60,72 48,66 48,74 36,68 36,60 24,54 24,62 12,52" fill="#059669" />
+                <polygon points="108,36 60,60 60,108 108,84" fill="#2c2017" />
+                <polygon points="108,36 60,60 60,72 72,66 72,72 84,66 84,58 96,52 96,60 108,48" fill="#047857" />
+                <polygon points="60,12 108,36 60,60 12,36" stroke="#6ee7b7" stroke-opacity="0.45" stroke-width="1.5" />
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. FAQ -->
+        <section id="view-faq" class="section-alt hidden">
+          <div class="container-main faq-container">
+            <div class="section-head">
+              <p class="eyebrow">FAQ</p>
+              <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div id="faqList" class="faq-list"></div>
+          </div>
+        </section>
+
+        <!-- 6. CONTACT -->
+        <section id="view-contact" class="container-main section-pad hidden">
+          <div class="contact-card">
+            <p class="eyebrow">Contact & Support</p>
+            <h2 class="contact-title">Need Help Setting Up Your Server?</h2>
+            <p class="contact-desc">
+              Our customer support team is active on Discord to help with orders,
+              payment verification, plugin configuration, and general Minecraft
+              hosting questions.
+            </p>
+            <div>
+              <a
+                href="https://discord.gg/invite/krEkuZ7gS"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary-lg js-discord-link"
+                style="display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;"
+              >
+                Open Discord Support ↗
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <div class="container-main">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-brand-row">
+                <img
+                  class="footer-brand-logo js-brand-logo"
+                  src="https://cdn.discordapp.com/icons/1584908946752405598/54412e9b0094b725cfad253e9fe5a447.webp?size=1024"
+                  alt="MARUF NODES Official Logo"
+                />
+                <span class="brand-title">MARUF <span>NODES</span></span>
+              </div>
+              <p class="footer-desc">
+                Dedicated Minecraft Server Hosting for Bangladesh and India.
+              </p>
+            </div>
+
+            <div class="footer-links-grid">
+              <div class="footer-col">
+                <p class="footer-col-title">Navigation</p>
+                <button type="button" class="footer-link-btn" data-nav="home">Home</button>
+                <button type="button" class="footer-link-btn" data-nav="plans">Hosting Plans</button>
+                <button type="button" class="footer-link-btn" data-nav="about">About Us</button>
+              </div>
+              <div class="footer-col">
+                <p class="footer-col-title">Support</p>
+                <button type="button" class="footer-link-btn" data-nav="faq">FAQ</button>
+                <button type="button" class="footer-link-btn" data-nav="contact">Contact</button>
+                <button type="button" class="footer-link-btn" data-nav="admin">Admin Login</button>
+              </div>
+            </div>
+
+            <div class="footer-discord-col">
+              <a
+                href="https://discord.gg/invite/krEkuZ7gS"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-footer-discord js-discord-link"
+              >
+                Join Discord ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-copy">
+            © 2026 MARUF NODES. All rights reserved. Minecraft Server Hosting.
+          </div>
+        </div>
+      </footer>
+
+      <!-- CUSTOMER ORDER MODAL -->
+      <div id="orderModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <button type="button" id="orderModalClose" class="modal-close" aria-label="Close modal">
+            ✕
+          </button>
+
+          <h2 id="orderModalTitle" style="margin:0 0 0.25rem;font-size:1.25rem;font-weight:800;color:#fff;"></h2>
+          <p id="orderModalSubtitle" style="margin:0 0 1rem;font-size:0.75rem;color:#9ca3af;"></p>
+
+          <div id="backendOfflineBanner" class="auth-note hidden" style="margin-top:0;margin-bottom:1rem;">
+            <strong>Preview Mode Notice:</strong>
+            No live backend is connected yet in this preview environment. This order
+            was <strong>not</strong> saved to localStorage or a fake database.
+            Deploy the Node.js/Express/SQLite backend to enable real order
+            persistence.
+          </div>
+
+          <div id="orderSummaryBox" class="modal-summary"></div>
+
+          <!-- Step 1: Form -->
+          <form id="orderFormStep" class="form-stack">
+            <label style="display:block;">
+              <span class="field-label">Full Name *</span>
+              <input id="orderFullName" type="text" required placeholder="e.g. Tanvir Ahmed" class="input-dark" />
+            </label>
+            <label style="display:block;">
+              <span class="field-label">Discord Username *</span>
+              <input id="orderDiscordUsername" type="text" required placeholder="e.g. player_name" class="input-dark" />
+            </label>
+            <label style="display:block;">
+              <span class="field-label">Email Address *</span>
+              <input id="orderEmail" type="email" required placeholder="you@example.com" class="input-dark" />
+            </label>
+            <label style="display:block;">
+              <span class="field-label">Contact Number *</span>
+              <input id="orderContactNumber" type="tel" required placeholder="+880 / +91" class="input-dark" />
+            </label>
+            <p id="orderFormError" class="hidden" style="margin:0;font-size:0.75rem;color:#f87171;"></p>
+            <button type="submit" id="orderFormSubmit" class="btn-submit">Place Order</button>
+          </form>
+
+          <!-- Step 2: Payment -->
+          <form id="orderPaymentStep" class="form-stack hidden">
+            <div class="status-banner">
+              <div style="display:flex;justify-content:space-between;color:#e5e7eb;">
+                <span>Order ID</span>
+                <span id="createdOrderIdText" class="font-mono" style="font-weight:700;color:#6ee7b7;"></span>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:0.25rem;font-size:0.75rem;">
+                <span style="color:#9ca3af;">Status</span>
+                <span id="createdOrderStatusText" style="color:#fcd34d;font-weight:600;"></span>
+              </div>
+            </div>
+
+            <div class="table-panel" style="padding:0.875rem;font-size:0.75rem;color:#d1d5db;line-height:1.6;">
+              <strong style="display:block;color:#fff;margin-bottom:0.25rem;">Payment Instructions</strong>
+              <span id="modalPaymentInstructions"></span>
+            </div>
+
+            <label style="display:block;">
+              <span class="field-label">Transaction ID *</span>
+              <input id="paymentTransactionId" type="text" required placeholder="Enter your payment Transaction ID" class="input-dark" />
+            </label>
+
+            <label style="display:block;">
+              <span class="field-label">Payment Proof (Screenshot / Receipt)</span>
+              <div class="file-drop">
+                <span>⬆</span>
+                <input id="paymentProofFile" type="file" accept="image/*,.pdf" style="font-size:0.75rem;color:#d1d5db;" />
+              </div>
+            </label>
+
+            <p id="paymentFormError" class="hidden" style="margin:0;font-size:0.75rem;color:#f87171;"></p>
+            <button type="submit" id="paymentFormSubmit" class="btn-submit">Submit Payment Verification</button>
+          </form>
+
+          <!-- Step 3: Done -->
+          <div id="orderDoneStep" class="hidden" style="text-align:center;padding:0.5rem 0;">
+            <div style="font-size:3rem;color:#34d399;line-height:1;">✓</div>
+            <p style="margin:0.75rem 0 0;color:#fff;font-weight:700;font-size:1.125rem;">Payment Submitted!</p>
+            <p style="margin:0.25rem 0 0;font-size:0.875rem;color:#d1d5db;">
+              Order ID: <span id="doneOrderIdText" class="font-mono" style="color:#34d399;"></span>
+            </p>
+            <p style="margin:0.5rem 0 1rem;font-size:0.75rem;color:#9ca3af;">
+              Status: <span style="color:#fcd34d;font-weight:600;">Payment Submitted</span> — An admin will manually verify your payment before activating your Minecraft server.
+            </p>
+            <button type="button" id="orderDoneCloseBtn" class="btn-submit">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const API_BASE =
+          (typeof window !== 'undefined' && window.__MARUF_API_BASE__) || '';
+        const DISCORD_MAIN_URL = 'https://discord.gg/invite/krEkuZ7gS';
+        const DISCORD_CONTACT_URL = 'https://discord.gg/invite/krEkuZ7gS';
+        const BRAND_LOGO_URL =
+          'https://cdn.discordapp.com/icons/1584908946752405598/54412e9b0094b725cfad253e9fe5a447.webp?size=1024';
+
+        // Exact 6 BDIX HOSTING plans
+        const INITIAL_PLANS = [
+          {
+            id: 'dirt',
+            name: 'DIRT',
+            ram: '2 GB DDR4',
+            cpu: '50 vCORE',
+            disk: '5',
+            bdPrice: 80,
+            inPrice: 20,
+            tierColor: '#92400e',
+            badge: 'Entry BDIX',
+            description: 'Entry-level BDIX hosting for small worlds and testing.',
+          },
+          {
+            id: 'stone',
+            name: 'STONE',
+            ram: '4 GB DDR4',
+            cpu: '1 vCORE',
+            disk: '10',
+            bdPrice: 180,
+            inPrice: 60,
+            tierColor: '#9ca3af',
+            badge: 'Starter',
+            description: 'Reliable BDIX performance for survival worlds with friends.',
+          },
+          {
+            id: 'gold',
+            name: 'GOLD',
+            ram: '6 GB DDR4',
+            cpu: '2 vCORE',
+            disk: '20',
+            bdPrice: 250,
+            inPrice: 100,
+            tierColor: '#fbbf24',
+            badge: 'Popular',
+            description: 'Balanced BDIX power for SMP communities and plugins.',
+          },
+          {
+            id: 'iron',
+            name: 'IRON',
+            ram: '8 GB DDR4',
+            cpu: '2.5 vCORE',
+            disk: '25',
+            bdPrice: 350,
+            inPrice: 140,
+            tierColor: '#e5e7eb',
+            badge: 'Balanced+',
+            description: 'Smooth throughput for active SMPs and PaperMC setups.',
+          },
+          {
+            id: 'diamond',
+            name: 'DIAMOND',
+            ram: '12 GB DDR4',
+            cpu: '3 vCORE',
+            disk: '35',
+            bdPrice: 500,
+            inPrice: 180,
+            tierColor: '#38bdf8',
+            badge: 'High Performance',
+            description: 'Built for minigames, larger player counts, and modpacks.',
+          },
+          {
+            id: 'netherite',
+            name: 'NETHERITE',
+            ram: '16 GB DDR4',
+            cpu: '3.5 vCORE',
+            disk: '50',
+            bdPrice: 700,
+            inPrice: 240,
+            tierColor: '#34d399',
+            badge: 'Maximum Power',
+            description: 'Flagship BDIX capacity for networks and heavy worlds.',
+          },
+        ];
+
+        const COUNTRIES = {
+          BD: {
+            code: 'BD',
+            name: 'Bangladesh',
+            flag: '🇧🇩',
+            currency: 'BDT',
+            symbol: '৳',
+            label: 'Bangladesh — BDT (৳)',
+          },
+          IN: {
+            code: 'IN',
+            name: 'India',
+            flag: '🇮🇳',
+            currency: 'INR',
+            symbol: '₹',
+            label: 'India — INR (₹)',
+          },
+        };
+
+        const FEATURES = [
+          {
+            icon: '⚡',
+            title: 'High Performance Minecraft Hosting',
+            description:
+              'NVMe-backed infrastructure tuned specifically for Minecraft ticks, fast chunk loading, and smooth TPS under load.',
+          },
+          {
+            icon: '📈',
+            title: 'Reliable Server Performance',
+            description:
+              'Consistent uptime and isolated server containers keep your survival, SMP, or modded world online around the clock.',
+          },
+          {
+            icon: '🌐',
+            title: 'Low Latency',
+            description:
+              'Optimized routing tailored for players across Bangladesh and India for snappy combat, redstone, and block placement.',
+          },
+          {
+            icon: '🖥',
+            title: 'Easy Server Management',
+            description:
+              'Clean control panel experience for starting, stopping, uploading plugins, editing configs, and managing backups.',
+          },
+          {
+            icon: '🛡',
+            title: 'Secure Hosting Environment',
+            description:
+              'Protected containers, regular security hardening, and strict access controls keep your world data safe.',
+          },
+          {
+            icon: '🎧',
+            title: 'Customer Support',
+            description:
+              'Fast, friendly Minecraft-focused assistance directly on Discord whenever you need help setting up your server.',
+          },
+        ];
+
+        const FAQ_ITEMS = [
+          {
+            q: 'What does MARUF NODES offer?',
+            a: 'MARUF NODES exclusively provides Minecraft Server Hosting. We do not offer VPS hosting or Discord bot hosting—100% of our focus is on delivering reliable, low-latency Minecraft servers.',
+          },
+          {
+            q: 'Which BDIX hosting plans are available?',
+            a: 'We offer six transparent plans: DIRT (2 GB DDR4), STONE (4 GB DDR4), GOLD (6 GB DDR4), IRON (8 GB DDR4), DIAMOND (12 GB DDR4), and NETHERITE (16 GB DDR4). All plans are billed monthly.',
+          },
+          {
+            q: 'How are RAM and CPU allocated to my server?',
+            a: 'Each plan comes with dedicated DDR4 RAM and vCORE allocation ranging from 50 vCORE on DIRT up to 3.5 vCORE on NETHERITE for consistent server performance.',
+          },
+          {
+            q: 'What storage allocations are included?',
+            a: 'Each plan includes its listed storage allocation: 5 (DIRT), 10 (STONE), 20 (GOLD), 25 (IRON), 35 (DIAMOND), and 50 (NETHERITE).',
+          },
+          {
+            q: 'How does the Country Selection work?',
+            a: 'Use the toggle in the Hosting Plans section to switch between Bangladesh (BDT ৳) and India (INR ₹). Prices update instantly using our exact regional rates—never automatic currency conversion—and your selected country is preserved during checkout.',
+          },
+          {
+            q: 'How do payments work?',
+            a: 'After placing an order, you receive a unique Order ID and manual payment instructions. Submit your Transaction ID and payment proof. Every payment is manually verified by our team before activation.',
+          },
+          {
+            q: 'How are orders processed and tracked?',
+            a: 'Orders move through four statuses: Pending, Payment Submitted, Approved, and Rejected. Once an admin verifies your payment, your order is marked Approved and your server is provisioned.',
+          },
+          {
+            q: 'How can I reach Customer Support?',
+            a: 'Join our official Discord server for setup guidance, billing questions, plugin troubleshooting, and direct support from the MARUF NODES team.',
+          },
+        ];
+
+        const state = {
+          view: 'home',
+          country: 'BD',
+          plans: INITIAL_PLANS.slice(),
+          editablePlans: INITIAL_PLANS.slice(),
+          discordUrl: DISCORD_MAIN_URL,
+          contactDiscordUrl: DISCORD_CONTACT_URL,
+          paymentInstructions:
+            'Payment instructions are configurable from Admin Settings. Once your Node.js backend is deployed, add your bKash / Nagad / UPI payment details in the Admin Dashboard.',
+          openFaq: 0,
+          selectedPlan: null,
+          createdOrder: null,
+          adminUser: null,
+          adminTab: 'overview',
+          adminOrders: [],
+          adminCustomers: [],
+          adminSearch: '',
+        };
+
+        function escapeHtml(str) {
+          return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function initParticles() {
+          const container = document.getElementById('heroParticles');
+          if (!container) return;
+          const particles = [
+            { left: '8%', top: '22%', size: '8px', delay: '0s', dur: '6s' },
+            { left: '18%', top: '74%', size: '6px', delay: '1.2s', dur: '7.5s' },
+            { left: '34%', top: '16%', size: '8px', delay: '2.1s', dur: '8s' },
+            { left: '52%', top: '82%', size: '6px', delay: '0.6s', dur: '6.8s' },
+            { left: '72%', top: '18%', size: '10px', delay: '1.8s', dur: '9s' },
+            { left: '86%', top: '68%', size: '8px', delay: '0.9s', dur: '7s' },
+            { left: '92%', top: '32%', size: '6px', delay: '2.7s', dur: '8.4s' },
+          ];
+          container.innerHTML = particles
+            .map(
+              (p) =>
+                `<span class="hero-particle mc-particle" style="left:${p.left};top:${p.top};width:${p.size};height:${p.size};animation-delay:${p.delay};animation-duration:${p.dur};"></span>`
+            )
+            .join('');
+        }
+
+        function syncBrandLogos() {
+          let link = document.querySelector("link[rel~='icon']");
+          if (!link) {
+            link = document.createElement('link');
+            link.rel = 'icon';
+            document.head.appendChild(link);
+          }
+          link.href = BRAND_LOGO_URL;
+
+          document.querySelectorAll('.js-brand-logo').forEach((img) => {
+            img.src = BRAND_LOGO_URL;
+            img.onerror = () => {
+              img.style.background = '#059669';
+              img.style.border = '2px solid #064e3b';
+            };
+          });
+
+          document.querySelectorAll('.js-discord-link').forEach((a) => {
+            a.href = state.discordUrl || DISCORD_MAIN_URL;
+          });
+        }
+
+        function syncCountryUI() {
+          const info = COUNTRIES[state.country];
+          document.querySelectorAll('.country-btn').forEach((b) => {
+            b.classList.toggle('active', b.dataset.country === state.country);
+          });
+          const adminCountryLabel = document.getElementById('adminCountryLabel');
+          if (adminCountryLabel) {
+            adminCountryLabel.textContent = `${info.flag} ${info.name} (${info.currency})`;
+          }
+        }
+
+        function navigateToSection(sectionId) {
+          state.view = sectionId;
+          const mobileMenu = document.getElementById('mobileMenu');
+          const mobileBtn = document.getElementById('mobileMenuBtn');
+          if (mobileMenu) mobileMenu.classList.add('hidden');
+          if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+
+          const isAdmin = sectionId === 'admin';
+          document.getElementById('adminView').classList.toggle('hidden', !isAdmin);
+          const publicMain = document.getElementById('publicMain');
+          publicMain.classList.toggle('hidden', isAdmin);
+
+          if (!isAdmin) {
+            ['home', 'plans', 'features', 'about', 'faq', 'contact'].forEach((id) => {
+              const el = document.getElementById(`view-${id}`);
+              if (el) el.classList.toggle('hidden', id !== sectionId);
+            });
+            publicMain.classList.remove('mc-page-enter');
+            void publicMain.offsetWidth;
+            publicMain.classList.add('mc-page-enter');
+          }
+
+          document.querySelectorAll('header nav .nav-link-btn').forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset.nav === sectionId);
+          });
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderPlans() {
+          const grid = document.getElementById('plansGrid');
+          const currencyInfo = COUNTRIES[state.country];
+          grid.innerHTML = state.plans
+            .map((plan) => {
+              const price = state.country === 'BD' ? plan.bdPrice : plan.inPrice;
+              const isFeatured = plan.id === 'netherite';
+              return `
+                <div class="plan-card ${isFeatured ? 'featured' : ''}">
+                  <div>
+                    <div class="plan-top-row">
+                      <span class="plan-tier-dot" style="background-color:${escapeHtml(plan.tierColor)};"></span>
+                      <span class="plan-badge">${escapeHtml(plan.badge)}</span>
+                    </div>
+                    <h3 class="plan-name">${escapeHtml(plan.name)}</h3>
+                    <p class="plan-desc">${escapeHtml(plan.description)}</p>
+                    <div class="plan-price-box">
+                      <div class="plan-price-row">
+                        <span class="plan-price">${currencyInfo.symbol}${escapeHtml(price)}</span>
+                        <span class="plan-period">/month</span>
+                      </div>
+                      <p class="plan-region-note">${currencyInfo.flag} ${currencyInfo.name} · ${currencyInfo.currency}</p>
+                    </div>
+                    <ul class="plan-specs">
+                      <li class="plan-spec-row">
+                        <span class="plan-spec-label">🖴 RAM</span>
+                        <span class="plan-spec-val">${escapeHtml(plan.ram)}</span>
+                      </li>
+                      <li class="plan-spec-row">
+                        <span class="plan-spec-label">⚙ CPU</span>
+                        <span class="plan-spec-val">${escapeHtml(plan.cpu)}</span>
+                      </li>
+                      <li class="plan-spec-row">
+                        <span class="plan-spec-label">💾 Storage</span>
+                        <span class="plan-spec-val">${escapeHtml(plan.disk)}</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <button type="button" class="btn-buy ${isFeatured ? 'featured' : ''}" data-plan-id="${escapeHtml(plan.id)}">
+                    Buy Now
+                  </button>
+                </div>
+              `;
+            })
+            .join('');
+
+          grid.querySelectorAll('.btn-buy').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const plan = state.plans.find((p) => p.id === btn.dataset.planId);
+              if (plan) openOrderModal(plan);
+            });
+          });
+        }
+
+        function renderFeatures() {
+          const grid = document.getElementById('featuresGrid');
+          grid.innerHTML = FEATURES.map(
+            (f) => `
+              <div class="feature-card">
+                <div class="feature-icon-box">${f.icon}</div>
+                <h3 class="feature-title">${escapeHtml(f.title)}</h3>
+                <p class="feature-desc">${escapeHtml(f.description)}</p>
+              </div>
+            `
+          ).join('');
+        }
+
+        function renderFaq() {
+          const list = document.getElementById('faqList');
+          list.innerHTML = FAQ_ITEMS.map((item, idx) => {
+            const isOpen = state.openFaq === idx;
+            return `
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" data-faq-idx="${idx}">
+                  <span>${escapeHtml(item.q)}</span>
+                  <span class="faq-chevron ${isOpen ? 'open' : ''}">⌄</span>
+                </button>
+                <div class="faq-body ${isOpen ? '' : 'hidden'}">${escapeHtml(item.a)}</div>
+              </div>
+            `;
+          }).join('');
+
+          list.querySelectorAll('.faq-trigger').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.dataset.faqIdx);
+              state.openFaq = state.openFaq === idx ? -1 : idx;
+              renderFaq();
+            });
+          });
+        }
+
+        // Order Modal
+        function openOrderModal(plan) {
+          state.selectedPlan = plan;
+          state.createdOrder = null;
+
+          document.getElementById('orderModalTitle').textContent = `Order ${plan.name}`;
+          document.getElementById('orderModalSubtitle').textContent =
+            'Complete your details to generate a unique Order ID.';
+          document.getElementById('backendOfflineBanner').classList.add('hidden');
+          document.getElementById('orderFormError').classList.add('hidden');
+          document.getElementById('paymentFormError').classList.add('hidden');
+          document.getElementById('paymentTransactionId').value = '';
+          document.getElementById('paymentProofFile').value = '';
+          document.getElementById('modalPaymentInstructions').textContent =
+            state.paymentInstructions;
+
+          const currencyInfo = COUNTRIES[state.country];
+          const price = state.country === 'BD' ? plan.bdPrice : plan.inPrice;
+          document.getElementById('orderSummaryBox').innerHTML = `
+            <div><span style="color:#9ca3af;">Plan:</span> <strong style="color:#34d399;">${escapeHtml(plan.name)}</strong></div>
+            <div><span style="color:#9ca3af;">Country:</span> <strong style="color:#fff;">${currencyInfo.flag} ${currencyInfo.name}</strong></div>
+            <div><span style="color:#9ca3af;">RAM / CPU:</span> <strong style="color:#fff;">${escapeHtml(plan.ram)} / ${escapeHtml(plan.cpu)}</strong></div>
+            <div><span style="color:#9ca3af;">Storage:</span> <strong style="color:#fff;">${escapeHtml(plan.disk)}</strong></div>
+            <div class="modal-summary-price">
+              <span style="color:#d1d5db;">Monthly Price (${currencyInfo.currency})</span>
+              <strong style="color:#34d399;font-size:1rem;">${currencyInfo.symbol}${price}/month</strong>
+            </div>
+          `;
+
+          document.getElementById('orderFormStep').classList.remove('hidden');
+          document.getElementById('orderPaymentStep').classList.add('hidden');
+          document.getElementById('orderDoneStep').classList.add('hidden');
+          document.getElementById('orderModal').classList.remove('hidden');
+        }
+
+        function closeOrderModal() {
+          document.getElementById('orderModal').classList.add('hidden');
+          state.selectedPlan = null;
+        }
+
+        async function handlePlaceOrder(e) {
+          e.preventDefault();
+          const errEl = document.getElementById('orderFormError');
+          errEl.classList.add('hidden');
+
+          const fullName = document.getElementById('orderFullName').value.trim();
+          const discordUsername = document.getElementById('orderDiscordUsername').value.trim();
+          const email = document.getElementById('orderEmail').value.trim();
+          const contactNumber = document.getElementById('orderContactNumber').value.trim();
+
+          if (!fullName || !discordUsername || !email || !contactNumber) {
+            errEl.textContent = 'Please fill in all required customer fields.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          const currencyInfo = COUNTRIES[state.country];
+          const monthlyPrice =
+            state.country === 'BD'
+              ? state.selectedPlan.bdPrice
+              : state.selectedPlan.inPrice;
+
+          const payload = {
+            planId: state.selectedPlan.id,
+            planName: state.selectedPlan.name,
+            ram: state.selectedPlan.ram,
+            cpu: state.selectedPlan.cpu,
+            disk: state.selectedPlan.disk,
+            country: currencyInfo.name,
+            countryCode: currencyInfo.code,
+            currency: currencyInfo.currency,
+            symbol: currencyInfo.symbol,
+            monthlyPrice,
+            customer: { fullName, discordUsername, email, contactNumber },
+          };
+
+          const submitBtn = document.getElementById('orderFormSubmit');
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Placing Order...';
+
+          try {
+            const res = await fetch(`${API_BASE}/api/orders`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            if (!res.ok) {
+              const errData = await res.json().catch(() => ({}));
+              throw new Error(errData.message || 'Backend rejected the order.');
+            }
+            const data = await res.json();
+            state.createdOrder = {
+              orderId: data.orderId || `MN-${Date.now().toString().slice(-6)}`,
+              status: data.status || 'Pending',
+              ...payload,
+            };
+            document.getElementById('backendOfflineBanner').classList.add('hidden');
+          } catch {
+            const previewOrderId = `MN-PREVIEW-${Math.floor(100000 + Math.random() * 900000)}`;
+            state.createdOrder = {
+              orderId: previewOrderId,
+              status: 'Pending',
+              ...payload,
+            };
+            document.getElementById('backendOfflineBanner').classList.remove('hidden');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Place Order';
+          }
+
+          document.getElementById('orderModalTitle').textContent = 'Submit Payment Details';
+          document.getElementById('orderModalSubtitle').textContent =
+            'Follow the payment instructions below and submit your Transaction ID.';
+          document.getElementById('createdOrderIdText').textContent = state.createdOrder.orderId;
+          document.getElementById('createdOrderStatusText').textContent = state.createdOrder.status;
+          document.getElementById('orderFormStep').classList.add('hidden');
+          document.getElementById('orderPaymentStep').classList.remove('hidden');
+        }
+
+        async function handlePaymentSubmit(e) {
+          e.preventDefault();
+          const errEl = document.getElementById('paymentFormError');
+          errEl.classList.add('hidden');
+
+          const txId = document.getElementById('paymentTransactionId').value.trim();
+          const proofFile = document.getElementById('paymentProofFile').files[0] || null;
+          if (!txId) {
+            errEl.textContent = 'Please enter your Transaction ID.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          const submitBtn = document.getElementById('paymentFormSubmit');
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Submitting...';
+
+          try {
+            const formData = new FormData();
+            formData.append('transactionId', txId);
+            if (proofFile) formData.append('paymentProof', proofFile);
+
+            const res = await fetch(
+              `${API_BASE}/api/orders/${encodeURIComponent(state.createdOrder.orderId)}/payment`,
+              { method: 'POST', body: formData }
+            );
+            if (!res.ok) throw new Error('Backend unreachable');
+          } catch {
+            document.getElementById('backendOfflineBanner').classList.remove('hidden');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Payment Verification';
+          }
+
+          state.createdOrder.status = 'Payment Submitted';
+          document.getElementById('orderModalTitle').textContent = 'Order Received';
+          document.getElementById('orderModalSubtitle').textContent =
+            'Your order is awaiting manual verification by an admin.';
+          document.getElementById('doneOrderIdText').textContent = state.createdOrder.orderId;
+          document.getElementById('orderPaymentStep').classList.add('hidden');
+          document.getElementById('orderDoneStep').classList.remove('hidden');
+        }
+
+        // Admin functions
+        function setAdminStatus(msg) {
+          const el = document.getElementById('adminStatusBanner');
+          if (!msg) {
+            el.classList.add('hidden');
+            el.textContent = '';
+            return;
+          }
+          el.textContent = msg;
+          el.classList.remove('hidden');
+        }
+
+        function switchAdminTab(tab) {
+          state.adminTab = tab;
+          document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset.adminTab === tab);
+          });
+          document.getElementById('adminTabOverview').classList.toggle('hidden', tab !== 'overview');
+          document.getElementById('adminTabOrders').classList.toggle('hidden', tab !== 'orders');
+          document.getElementById('adminTabPlans').classList.toggle('hidden', tab !== 'plans');
+          document.getElementById('adminTabCustomers').classList.toggle('hidden', tab !== 'customers');
+          document.getElementById('adminTabSettings').classList.toggle('hidden', tab !== 'settings');
+        }
+
+        function renderAdminOverview() {
+          const totalOrders = state.adminOrders.length;
+          const pendingOrders = state.adminOrders.filter(
+            (o) => o.status === 'Pending' || o.status === 'Payment Submitted'
+          ).length;
+          const approvedOrders = state.adminOrders.filter((o) => o.status === 'Approved').length;
+          const rejectedOrders = state.adminOrders.filter((o) => o.status === 'Rejected').length;
+          const totalCustomers = state.adminCustomers.length;
+
+          const stats = [
+            { label: 'Total Orders', value: totalOrders, color: '#ffffff' },
+            { label: 'Pending Orders', value: pendingOrders, color: '#fbbf24' },
+            { label: 'Approved Orders', value: approvedOrders, color: '#34d399' },
+            { label: 'Rejected Orders', value: rejectedOrders, color: '#f87171' },
+            { label: 'Total Customers', value: totalCustomers, color: '#38bdf8' },
+          ];
+
+          document.getElementById('adminTabOverview').innerHTML = stats
+            .map(
+              (s) => `
+                <div class="stat-card">
+                  <div class="stat-top"><span class="stat-label">${s.label}</span></div>
+                  <p class="stat-val" style="color:${s.color};">${s.value}</p>
+                </div>
+              `
+            )
+            .join('');
+        }
+
+        function renderAdminOrders() {
+          const tbody = document.getElementById('adminOrdersTbody');
+          const q = state.adminSearch.toLowerCase();
+          const filtered = state.adminOrders.filter((o) =>
+            (o.orderId || '').toLowerCase().includes(q)
+          );
+
+          if (!filtered.length) {
+            tbody.innerHTML = '<tr><td colspan="7" style="padding:2rem;text-align:center;color:#9ca3af;">No orders found.</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = filtered
+            .map((order) => {
+              const badgeClass =
+                order.status === 'Approved'
+                  ? 'badge-approved'
+                  : order.status === 'Rejected'
+                  ? 'badge-rejected'
+                  : 'badge-pending';
+              const customerName = order.customer?.fullName || order.fullName || '';
+              const discordName = order.customer?.discordUsername || order.discordUsername || '';
+              return `
+                <tr>
+                  <td class="font-mono" style="color:#6ee7b7;">${escapeHtml(order.orderId)}</td>
+                  <td>
+                    <div style="font-weight:500;color:#fff;">${escapeHtml(customerName)}</div>
+                    <div style="font-size:0.75rem;color:#9ca3af;">${escapeHtml(discordName)}</div>
+                  </td>
+                  <td style="color:#e5e7eb;">${escapeHtml(order.planName)}</td>
+                  <td style="color:#e5e7eb;">${escapeHtml(order.symbol)}${escapeHtml(order.monthlyPrice)}/mo (${escapeHtml(order.currency)})</td>
+                  <td class="font-mono" style="font-size:0.75rem;color:#d1d5db;">${escapeHtml(order.transactionId || '—')}</td>
+                  <td><span class="badge-status ${badgeClass}">${escapeHtml(order.status)}</span></td>
+                  <td style="text-align:right;white-space:nowrap;">
+                    <button type="button" class="badge-approved" style="border:none;padding:0.25rem 0.625rem;border-radius:0.25rem;margin-right:0.35rem;" data-order-action="Approved" data-order-id="${escapeHtml(order.orderId)}">Approve</button>
+                    <button type="button" class="badge-rejected" style="border:none;padding:0.25rem 0.625rem;border-radius:0.25rem;" data-order-action="Rejected" data-order-id="${escapeHtml(order.orderId)}">Reject</button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join('');
+
+          tbody.querySelectorAll('[data-order-action]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              handleOrderStatusUpdate(btn.dataset.orderId, btn.dataset.orderAction);
+            });
+          });
+        }
+
+        function renderAdminCustomers() {
+          const tbody = document.getElementById('adminCustomersTbody');
+          if (!state.adminCustomers.length) {
+            tbody.innerHTML = '<tr><td colspan="5" style="padding:2rem;text-align:center;color:#9ca3af;">No customers found.</td></tr>';
+            return;
+          }
+          tbody.innerHTML = state.adminCustomers
+            .map(
+              (c) => `
+                <tr>
+                  <td style="color:#fff;font-weight:500;">${escapeHtml(c.fullName)}</td>
+                  <td style="color:#6ee7b7;">${escapeHtml(c.discordUsername)}</td>
+                  <td style="color:#d1d5db;">${escapeHtml(c.email)}</td>
+                  <td style="color:#d1d5db;">${escapeHtml(c.contactNumber)}</td>
+                  <td style="color:#d1d5db;">${escapeHtml(c.orderCount ?? 1)}</td>
+                </tr>
+              `
+            )
+            .join('');
+        }
+
+        function renderAdminPlans() {
+          const container = document.getElementById('adminTabPlans');
+          container.innerHTML = state.editablePlans
+            .map(
+              (plan) => `
+                <div class="admin-plan-card" data-edit-plan="${escapeHtml(plan.id)}">
+                  <h3 style="margin:0;font-size:1.125rem;font-weight:800;color:#34d399;">${escapeHtml(plan.name)}</h3>
+                  <div class="admin-plan-grid">
+                    <label>
+                      <span style="font-size:0.75rem;color:#9ca3af;">RAM</span>
+                      <input type="text" class="input-dark js-plan-ram" value="${escapeHtml(plan.ram)}" style="margin-top:0.25rem;padding:0.375rem 0.625rem;" />
+                    </label>
+                    <label>
+                      <span style="font-size:0.75rem;color:#9ca3af;">CPU</span>
+                      <input type="text" class="input-dark js-plan-cpu" value="${escapeHtml(plan.cpu)}" style="margin-top:0.25rem;padding:0.375rem 0.625rem;" />
+                    </label>
+                    <label class="span-2">
+                      <span style="font-size:0.75rem;color:#9ca3af;">Storage</span>
+                      <input type="text" class="input-dark js-plan-disk" value="${escapeHtml(plan.disk)}" style="margin-top:0.25rem;padding:0.375rem 0.625rem;" />
+                    </label>
+                    <label>
+                      <span style="font-size:0.75rem;color:#9ca3af;">BD Price (৳)</span>
+                      <input type="number" class="input-dark js-plan-bd" value="${escapeHtml(plan.bdPrice)}" style="margin-top:0.25rem;padding:0.375rem 0.625rem;" />
+                    </label>
+                    <label>
+                      <span style="font-size:0.75rem;color:#9ca3af;">IN Price (₹)</span>
+                      <input type="number" class="input-dark js-plan-in" value="${escapeHtml(plan.inPrice)}" style="margin-top:0.25rem;padding:0.375rem 0.625rem;" />
+                    </label>
+                  </div>
+                  <button type="button" class="btn-save">Save Changes</button>
+                </div>
+              `
+            )
+            .join('');
+
+          container.querySelectorAll('.admin-plan-card').forEach((card) => {
+            const planId = card.dataset.editPlan;
+            card.querySelector('.btn-save').addEventListener('click', () => {
+              const original = state.editablePlans.find((p) => p.id === planId);
+              const updated = {
+                ...original,
+                ram: card.querySelector('.js-plan-ram').value,
+                cpu: card.querySelector('.js-plan-cpu').value,
+                disk: card.querySelector('.js-plan-disk').value,
+                bdPrice: Number(card.querySelector('.js-plan-bd').value),
+                inPrice: Number(card.querySelector('.js-plan-in').value),
+              };
+              handleSavePlan(updated);
+            });
+          });
+        }
+
+        async function loadAdminData() {
+          const icon = document.getElementById('adminRefreshIcon');
+          icon.classList.add('animate-spin');
+          setAdminStatus('');
+          try {
+            const [ordersRes, customersRes, plansRes, settingsRes] = await Promise.all([
+              fetch(`${API_BASE}/api/admin/orders`, { credentials: 'include' }),
+              fetch(`${API_BASE}/api/admin/customers`, { credentials: 'include' }),
+              fetch(`${API_BASE}/api/admin/plans`, { credentials: 'include' }),
+              fetch(`${API_BASE}/api/admin/settings`, { credentials: 'include' }),
+            ]);
+
+            if (ordersRes.status === 401) {
+              state.adminUser = null;
+              syncAdminView();
+              return;
+            }
+            if (ordersRes.ok) {
+              const oData = await ordersRes.json();
+              state.adminOrders = Array.isArray(oData) ? oData : oData.orders || [];
+            }
+            if (customersRes.ok) {
+              const cData = await customersRes.json();
+              state.adminCustomers = Array.isArray(cData) ? cData : cData.customers || [];
+            }
+            if (plansRes.ok) {
+              const pData = await plansRes.json();
+              if (Array.isArray(pData) && pData.length === 6) {
+                state.editablePlans = pData;
+                state.plans = pData;
+                renderPlans();
+              }
+            }
+            if (settingsRes.ok) {
+              const sData = await settingsRes.json();
+              if (sData.discordUrl) state.discordUrl = sData.discordUrl;
+              if (sData.paymentInstructions) state.paymentInstructions = sData.paymentInstructions;
+              document.getElementById('settingsDiscordUrl').value = state.discordUrl;
+              document.getElementById('settingsPaymentInstructions').value = state.paymentInstructions;
+              syncBrandLogos();
+            }
+
+            renderAdminOverview();
+            renderAdminOrders();
+            renderAdminCustomers();
+            renderAdminPlans();
+          } catch {
+            setAdminStatus(
+              'Could not reach backend API. Ensure your Node.js/Express server is running and CORS/credentials are configured.'
+            );
+          } finally {
+            icon.classList.remove('animate-spin');
+          }
+        }
+
+        function syncAdminView() {
+          const loggedIn = Boolean(state.adminUser);
+          document.getElementById('adminLoginCard').classList.toggle('hidden', loggedIn);
+          document.getElementById('adminDashboard').classList.toggle('hidden', !loggedIn);
+          if (loggedIn) {
+            document.getElementById('adminUserLabel').textContent = state.adminUser.username;
+            syncCountryUI();
+          }
+        }
+
+        async function handleAdminLogin(e) {
+          e.preventDefault();
+          const errBox = document.getElementById('loginErrorBox');
+          const errText = document.getElementById('loginErrorText');
+          errBox.classList.add('hidden');
+
+          const username = document.getElementById('adminUsername').value.trim();
+          const password = document.getElementById('adminPassword').value;
+          if (!username || !password) {
+            errText.textContent = 'Please enter both username and password.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+
+          const btn = document.getElementById('adminLoginSubmit');
+          btn.disabled = true;
+          btn.textContent = 'Authenticating...';
+
+          try {
+            const res = await fetch(`${API_BASE}/api/admin/login`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'include',
+              body: JSON.stringify({ username, password }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              throw new Error(data.message || 'Invalid credentials or unauthorized.');
+            }
+            state.adminUser = data.admin || { username };
+            document.getElementById('adminUsername').value = '';
+            document.getElementById('adminPassword').value = '';
+            syncAdminView();
+            await loadAdminData();
+          } catch (err) {
+            errText.textContent =
+              err.message === 'Failed to fetch'
+                ? 'Backend server not reachable. Deploy the Node.js/Express/SQLite backend to enable real server-side admin authentication.'
+                : err.message;
+            errBox.classList.remove('hidden');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Sign In';
+          }
+        }
+
+        async function handleAdminLogout() {
+          try {
+            await fetch(`${API_BASE}/api/admin/logout`, {
+              method: 'POST',
+              credentials: 'include',
+            });
+          } catch {}
+          state.adminUser = null;
+          state.adminOrders = [];
+          state.adminCustomers = [];
+          syncAdminView();
+        }
+
+        async function handleOrderStatusUpdate(orderId, newStatus) {
+          setAdminStatus('');
+          try {
+            const res = await fetch(
+              `${API_BASE}/api/admin/orders/${encodeURIComponent(orderId)}`,
+              {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ status: newStatus }),
+              }
+            );
+            if (!res.ok) throw new Error('Failed to update order status.');
+            state.adminOrders = state.adminOrders.map((o) =>
+              o.orderId === orderId ? { ...o, status: newStatus } : o
+            );
+            renderAdminOverview();
+            renderAdminOrders();
+            setAdminStatus(`Order ${orderId} updated to ${newStatus}.`);
+          } catch (err) {
+            setAdminStatus(err.message || 'Unable to update order.');
+          }
+        }
+
+        async function handleSavePlan(plan) {
+          setAdminStatus('');
+          try {
+            const res = await fetch(
+              `${API_BASE}/api/admin/plans/${encodeURIComponent(plan.id)}`,
+              {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({
+                  ram: plan.ram,
+                  cpu: plan.cpu,
+                  disk: plan.disk,
+                  bdPrice: Number(plan.bdPrice),
+                  inPrice: Number(plan.inPrice),
+                }),
+              }
+            );
+            if (!res.ok) throw new Error('Failed to save plan changes.');
+            state.plans = state.plans.map((p) => (p.id === plan.id ? { ...p, ...plan } : p));
+            state.editablePlans = state.editablePlans.map((p) =>
+              p.id === plan.id ? { ...p, ...plan } : p
+            );
+            renderPlans();
+            setAdminStatus(`${plan.name} plan saved successfully.`);
+          } catch (err) {
+            setAdminStatus(err.message || 'Unable to save plan.');
+          }
+        }
+
+        async function handleSaveSettings(e) {
+          e.preventDefault();
+          setAdminStatus('');
+          const discordUrl = document.getElementById('settingsDiscordUrl').value.trim();
+          const paymentInstructions = document.getElementById('settingsPaymentInstructions').value;
+          try {
+            const res = await fetch(`${API_BASE}/api/admin/settings`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'include',
+              body: JSON.stringify({ discordUrl, paymentInstructions }),
+            });
+            if (!res.ok) throw new Error('Failed to save website settings.');
+            state.discordUrl = discordUrl || DISCORD_MAIN_URL;
+            state.paymentInstructions = paymentInstructions;
+            syncBrandLogos();
+            setAdminStatus('Website settings saved to database.');
+          } catch (err) {
+            setAdminStatus(err.message || 'Unable to save settings.');
+          }
+        }
+
+        async function fetchPublicConfig() {
+          try {
+            const [plansRes, settingsRes] = await Promise.allSettled([
+              fetch(`${API_BASE}/api/plans`),
+              fetch(`${API_BASE}/api/settings`),
+            ]);
+            if (plansRes.status === 'fulfilled' && plansRes.value.ok) {
+              const data = await plansRes.value.json();
+              if (Array.isArray(data) && data.length === 6) {
+                state.plans = data;
+                state.editablePlans = data;
+                renderPlans();
+                renderAdminPlans();
+              }
+            }
+            if (settingsRes.status === 'fulfilled' && settingsRes.value.ok) {
+              const s = await settingsRes.value.json();
+              if (s.discordUrl) state.discordUrl = s.discordUrl;
+              if (s.paymentInstructions) state.paymentInstructions = s.paymentInstructions;
+              syncBrandLogos();
+            }
+          } catch {}
+        }
+
+        // Event bindings
+        document.querySelectorAll('[data-nav]').forEach((btn) => {
+          btn.addEventListener('click', () => navigateToSection(btn.dataset.nav));
+        });
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+          const menu = document.getElementById('mobileMenu');
+          const open = menu.classList.toggle('hidden') === false;
+          document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(open));
+        });
+
+        document.querySelectorAll('.country-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.country = btn.dataset.country;
+            syncCountryUI();
+            renderPlans();
+          });
+        });
+
+        document.getElementById('orderModalClose').addEventListener('click', closeOrderModal);
+        document.getElementById('orderDoneCloseBtn').addEventListener('click', closeOrderModal);
+        document.getElementById('orderFormStep').addEventListener('submit', handlePlaceOrder);
+        document.getElementById('orderPaymentStep').addEventListener('submit', handlePaymentSubmit);
+
+        document.getElementById('adminBackBtn').addEventListener('click', () => navigateToSection('home'));
+        document.getElementById('adminLoginForm').addEventListener('submit', handleAdminLogin);
+        document.getElementById('adminRefreshBtn').addEventListener('click', loadAdminData);
+        document.getElementById('adminLogoutBtn').addEventListener('click', handleAdminLogout);
+        document.getElementById('adminTabSettings').addEventListener('submit', handleSaveSettings);
+
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab));
+        });
+
+        document.getElementById('adminOrderSearch').addEventListener('input', (e) => {
+          state.adminSearch = e.target.value;
+          renderAdminOrders();
+        });
+
+        // Init
+        initParticles();
+        syncBrandLogos();
+        syncCountryUI();
+        renderPlans();
+        renderFeatures();
+        renderFaq();
+        renderAdminOverview();
+        renderAdminOrders();
+        renderAdminCustomers();
+        renderAdminPlans();
+        document.getElementById('settingsDiscordUrl').value = state.discordUrl;
+        document.getElementById('settingsPaymentInstructions').value = state.paymentInstructions;
+        fetchPublicConfig();
+      })();
+    </script>
+  </body>
+</html>
